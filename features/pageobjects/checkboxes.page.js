@@ -1,14 +1,20 @@
+/**
+ * CheckboxesPage
+ * Selects checkboxes on /checkboxes
+ * The page has exactly 2 checkboxes inside #checkboxes
+ */
 class CheckboxesPage {
-  get elements() {
-    return {
-      header: () => $("h3"),
-      checkbox: (num) => $(`input:nth-child(${num})`),
-    };
+  /**
+   * Returns checkbox element by 1-based index
+   * Uses nth-of-type to target only <input> elements, not <br> siblings
+   */
+  checkbox(num) {
+    return $(`#checkboxes input:nth-of-type(${num})`);
   }
 
   async select(num) {
-    const checkbox = await this.elements.checkbox(num);
-    await checkbox.click();
+    const cb = await this.checkbox(num);
+    await cb.click();
   }
 }
 

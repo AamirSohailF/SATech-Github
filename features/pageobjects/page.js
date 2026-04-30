@@ -1,25 +1,23 @@
 import { browser } from "@wdio/globals";
 
 /**
- * main page object containing all methods, selectors and functionality
- * that is shared across all page objects
+ * Base page object — shared across all pages.
+ * Maps link text (as it appears on the index page) to URL paths.
  */
 export default class Page {
   get paths() {
     return {
-      "Basic Auth": "basic_auth",
-      Checkboxes: "checkboxes",
-      Dropdown: "dropdown",
-      inputs: "inputs",
-
       "A/B Testing": "abtest",
       "Add/Remove Elements": "add_remove_elements/",
+      "Basic Auth": "basic_auth",
       "Broken Images": "broken_images",
       "Challenging DOM": "challenging_dom",
+      Checkboxes: "checkboxes",
       "Context Menu": "context_menu",
       "Digest Authentication": "digest_auth",
       "Disappearing Elements": "disappearing_elements",
       "Drag and Drop": "drag_and_drop",
+      Dropdown: "dropdown",
       "Dynamic Content": "dynamic_content",
       "Dynamic Controls": "dynamic_controls",
       "Dynamic Loading": "dynamic_loading",
@@ -35,6 +33,8 @@ export default class Page {
       "Horizontal Slider": "horizontal_slider",
       Hovers: "hovers",
       "Infinite Scroll": "infinite_scroll",
+      Inputs: "inputs",
+      inputs: "inputs",
       "JQuery UI Menus": "jqueryui/menu",
       "JavaScript Alerts": "javascript_alerts",
       "JavaScript onload event error": "javascript_error",
@@ -56,17 +56,21 @@ export default class Page {
   }
 
   get base() {
-    return `https://the-internet.herokuapp.com`;
+    return "https://the-internet.herokuapp.com";
   }
 
+  /**
+   * Click a nav link on the index page by its display name
+   */
   async click(name) {
-    const anchor = await $(`a[href="/${this.paths[name]}"]`);
+    const path = this.paths[name];
+    // Use href attribute to find the exact link
+    const anchor = await $(`a[href="/${path}"]`);
     await anchor.click();
   }
 
   /**
-   * Opens a sub page of the page
-   * @param path path of the sub page (e.g. /path/to/page.html)
+   * Opens a page by name (looks up in paths map) or by raw path
    */
   open(path = "") {
     if (path in this.paths) return this.open(this.paths[path]);

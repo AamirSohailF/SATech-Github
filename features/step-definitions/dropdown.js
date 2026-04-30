@@ -1,14 +1,26 @@
-import { When, Then, world } from "@cucumber/cucumber";
+import { Given, When, Then } from "@wdio/cucumber-framework";
 import { expect } from "@wdio/globals";
-import dropdownPage from "../pageobjects/dropdown.page.js";
+import DropdownPage from "../pageobjects/dropdown.page.js";
+import Page from "../pageobjects/page.js";
 
-When(/^I select "(.+)"$/, async function (option) {
-  world.hello = "hello";
-  console.log(world);
-  await dropdownPage.select(option);
+const page = new Page();
+
+// Navigate to the dropdown page
+Given(/^I am on the Dropdown page$/, async () => {
+  await page.open("Dropdown");
 });
 
-Then(/^The dropdown value should be "(.+)"$/, async function (option) {
-  console.log(world);
-  expect(await dropdownPage.selectedOptionText()).toBe(option);
+// Select an option by visible text
+When(/^I select "(.+)"$/, async (option) => {
+  await DropdownPage.select(option);
+});
+
+/**
+ * Verify the displayed option text matches expectation.
+ * Works for both "Option 1"/"Option 2" (after selection)
+ * and "Please select an option" (placeholder, before any selection).
+ */
+Then(/^The dropdown value should be "(.+)"$/, async (option) => {
+  const selectedText = await DropdownPage.getSelectedText();
+  await expect(selectedText).toBe(option);
 });
