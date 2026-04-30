@@ -1,14 +1,17 @@
-class DropdownPage {
-  get elements() {
-    return {
-      header: () => $("h3"),
-      input: () => $("/html/body/div[2]/div/div/div/div/input"),
-    };
+/**
+ * InputsPage
+ * Interacts with the number input on /inputs
+ */
+class InputsPage {
+  get input() {
+    return $("input[type='number']");
   }
 
   async set(value) {
-    await (await this.elements.input()).setValue(value);
+    const el = await this.input;
+    await el.clearValue();
+    await el.setValue(value);
   }
 }
 
-export default new DropdownPage();
+export default new InputsPage();
